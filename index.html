@@ -3,14 +3,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Color Changer</title>
-    <link rel="stylesheet" href="styles.css"> 
+    <title>VA Connect - Find Your Perfect Virtual Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Interactive Color Changer</h1>
-    <div id="displayBox"></div> 
-    <button id="colorButton">Shift Color</button> 
-    <p>Click the button to cycle through a series of colors and see the display box change!</p> <!-- Additional instructional text -->
-    <script src="main.js"></script> 
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">VA Connect</div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="tools.html" class="nav-link">Tools</a>
+                    <a href="ai-automation.html" class="nav-link">AI Automation</a>
+                    <a href="workflow.html" class="nav-link">Workflows</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-secondary" id="loginBtn">Log In</button>
+                    <button class="btn-primary" id="signupBtn">Sign Up</button>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Connect with Top Virtual Assistants</h1>
+                <p class="hero-subtitle">Find skilled VAs or discover your next opportunity. Streamline your workflow with AI-powered matching.</p>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search for job titles, skills, or services..." id="jobSearch">
+                    <button class="search-btn">Search</button>
+                </div>
+
+                <!-- User Type Selection -->
+                <div class="user-type-selector">
+                    <button class="user-type-btn active" data-type="client">I'm a Client</button>
+                    <button class="user-type-btn" data-type="va">I'm a VA</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Offers Section -->
+    <section class="job-offers">
+        <div class="container">
+            <h2 class="section-title">Featured Opportunities</h2>
+            
+            <div class="job-categories">
+                <button class="category-chip active" data-category="all">All Jobs</button>
+                <button class="category-chip" data-category="admin">Administrative</button>
+                <button class="category-chip" data-category="marketing">Marketing</button>
+                <button class="category-chip" data-category="customer">Customer Support</button>
+                <button class="category-chip" data-category="tech">Technical</button>
+                <button class="category-chip" data-category="creative">Creative</button>
+            </div>
+
+            <div class="job-grid" id="jobGrid">
+                <!-- Job cards will be dynamically inserted -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Section -->
+    <section class="client-section" id="clientSection">
+        <div class="container">
+            <h2 class="section-title">For Clients</h2>
+            <p class="section-subtitle">Post jobs and find the perfect virtual assistant for your needs</p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Contract Types</h3>
+                    <p>Choose from various contract options</p>
+                    <div class="contract-types">
+                        <div class="contract-item">
+                            <h4>Hourly Contract</h4>
+                            <p>Pay by the hour with flexible scheduling</p>
+                        </div>
+                        <div class="contract-item">
+                            <h4>Fixed-Price Contract</h4>
+                            <p>Set project scope and budget upfront</p>
+                        </div>
+                        <div class="contract-item">
+                            <h4>Monthly Retainer</h4>
+                            <p>Ongoing support with dedicated hours</p>
+                        </div>
+                        <div class="contract-item">
+                            <h4>Full-Time Contract</h4>
+                            <p>Long-term commitment with benefits</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>Submit Your Requirements</h3>
+                    <p>Upload documents to help VAs understand your needs</p>
+                    <div class="upload-section">
+                        <div class="upload-box">
+                            <div class="upload-icon">📄</div>
+                            <p>Portfolio Examples</p>
+                            <button class="upload-btn">Upload Files</button>
+                        </div>
+                        <div class="upload-box">
+                            <div class="upload-icon">📝</div>
+                            <p>Job Description</p>
+                            <button class="upload-btn">Upload Files</button>
+                        </div>
+                        <div class="upload-box">
+                            <div class="upload-icon">📊</div>
+                            <p>Project Brief</p>
+                            <button class="upload-btn">Upload Files</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VA Section -->
+    <section class="va-section" id="vaSection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">For Virtual Assistants</h2>
+            <p class="section-subtitle">Showcase your skills and find your ideal clients</p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Choose Your Niche</h3>
+                    <p>Specialize in areas that match your expertise</p>
+                    <div class="niche-grid">
+                        <div class="niche-item">Administrative Support</div>
+                        <div class="niche-item">Email Management</div>
+                        <div class="niche-item">Social Media Management</div>
+                        <div class="niche-item">Content Creation</div>
+                        <div class="niche-item">Customer Service</div>
+                        <div class="niche-item">Data Entry</div>
+                        <div class="niche-item">Bookkeeping</div>
+                        <div class="niche-item">Project Management</div>
+                        <div class="niche-item">Research</div>
+                        <div class="niche-item">Calendar Management</div>
+                        <div class="niche-item">Lead Generation</div>
+                        <div class="niche-item">Technical Support</div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Professional Templates</h3>
+                    <p>Download and customize templates to stand out</p>
+                    <div class="template-section">
+                        <div class="template-item">
+                            <h4>Portfolio Template</h4>
+                            <p>Showcase your best work professionally</p>
+                            <button class="btn-secondary">Download Template</button>
+                        </div>
+                        <div class="template-item">
+                            <h4>Resume Template</h4>
+                            <p>VA-focused resume that highlights skills</p>
+                            <button class="btn-secondary">Download Template</button>
+                        </div>
+                        <div class="template-item">
+                            <h4>CV Template</h4>
+                            <p>Comprehensive career document</p>
+                            <button class="btn-secondary">Download Template</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card full-width">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Client Outreach</h3>
+                    <p>Automatically send personalized proposals to clients in your niche</p>
+                    <div class="ai-outreach">
+                        <div class="outreach-settings">
+                            <h4>Configure Your Outreach</h4>
+                            <div class="setting-item">
+                                <label>Select Target Niches:</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" checked> Administrative</label>
+                                    <label><input type="checkbox"> Marketing</label>
+                                    <label><input type="checkbox" checked> Customer Support</label>
+                                    <label><input type="checkbox"> Technical</label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Email Frequency:</label>
+                                <select class="select-input">
+                                    <option>Daily</option>
+                                    <option selected>Weekly</option>
+                                    <option>Bi-weekly</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Personalization Level:</label>
+                                <select class="select-input">
+                                    <option>Basic</option>
+                                    <option selected>Advanced</option>
+                                    <option>Custom</option>
+                                </select>
+                            </div>
+                            <button class="btn-primary">Activate AI Outreach</button>
+                        </div>
+                        <div class="outreach-preview">
+                            <h4>Email Preview</h4>
+                            <div class="email-preview">
+                                <p><strong>Subject:</strong> Experienced VA Ready to Support Your Business</p>
+                                <p>Dear [Client Name],</p>
+                                <p>I noticed you're looking for administrative support, and I believe my 5+ years of experience could be a perfect fit...</p>
+                                <p class="preview-note">✨ AI will personalize each email based on client requirements</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Get Started?</h2>
+                <p>Join thousands of clients and VAs building successful partnerships</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary btn-large">Sign Up Now</button>
+                    <button class="btn-secondary btn-large">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeLogin">&times;</button>
+            <h2>Log In</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-input" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <div class="form-options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#" class="link">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Log In</button>
+                <p class="form-footer">Don't have an account? <a href="#" class="link" id="switchToSignup">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeSignup">&times;</button>
+            <h2>Sign Up</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label>I am a:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="userType" value="client" checked> Client</label>
+                        <label><input type="radio" name="userType" value="va"> Virtual Assistant</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-input" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-input" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" required> I agree to the Terms and Privacy Policy</label>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Create Account</button>
+                <p class="form-footer">Already have an account? <a href="#" class="link" id="switchToLogin">Log in</a></p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 VA Connect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
 </body>
 </html>
